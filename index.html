@@ -848,11 +848,16 @@ function renderMacroGrid(){
     '<span class="sv '+scls+'">'+bpv(sp)+'</span>'+
     '<span class="sn">'+(spp!=null?'전일 '+bpv(spp)+'<br>':'')+stxt+'</span>';
 
-  el('macroChip').textContent=base?(mmddw(base)+(DATA.meta.live?' 장중':' 종가')):'—';
-  var live=[];
-  items.forEach(function(it){ if(it.date&&it.date.slice(-1)==='*') live.push(it.label); });
+  el('macroChip').textContent=base?(mmddw(base)+' 종가'):'—';
+  var live=[], liveDate='';
+  items.forEach(function(it){
+    if(!it.date||it.date.slice(-1)!=='*') return;
+    live.push(it.label);
+    var d=it.date.slice(0,-1);
+    if(d>liveDate) liveDate=d;
+  });
   el('macroNote').innerHTML='출처 CNBC · 국채 2년물 CNBC(Tradeweb)'+
-    (live.length?'<br>* '+mmdd(asof)+' 장전 호가: '+live.join(' · '):'');
+    (live.length?'<br>* '+liveDate+' 호가: '+live.join(' · '):'');
 }
 
 /* ───────────── 렌더: ETF 순환매 ───────────── */
