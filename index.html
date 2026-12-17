@@ -386,7 +386,7 @@ small{font-size:11px}
 
   <p class="foot">
     <b>지표</b> SCR 판정은 Stochastic Fast(5,3) · CCI(14) · RSI(14) — 과매도 20 / -100 / 30, 과매수 80 / +100 / 70. CCI(20)은 참고용 게이지로 단 수·배지·체크리스트 판정에는 쓰지 않습니다. 볼린저밴드(20,2) · 종가 확정 기준<br>
-    <b>데이터</b> CNBC SOXX · <span id="footVix">^VIX</span> — 내장 종가 <span id="footLast">—</span><br>
+    <b>데이터</b> CNBC SOXX · <span id="footVix">^VIX</span> — 내장 기준 <span id="footLast">—</span><br>
     <b>매크로</b> ^VIX · ^VIX3M · ^TNX · ^MOVE · DX-Y.NYB · KRW=X · CL=F · GC=F · HG=F · BTC-USD / 미 2년물 CNBC(Tradeweb) / 공포·탐욕 CNN<br>
     블로그(vix80svxy) 규칙 요약 기반 참고용 화면입니다. 매수·매도 추천이 아니며 투자 판단과 책임은 본인에게 있습니다.
   </p>
@@ -1566,7 +1566,7 @@ function firstJsonAny(urls){
 }
 
 /* ───────────── 매크로 실시간 갱슰 ───────────── */
-/* CNN 공포·탐욕은 브라우저에서 직접 받히고(프록시 불필요), 막히면 allorigins 를 한 번 더 시도한다.
+/* CNN 공포·탐욕은 브라우저에서 직접 받아지고(프록시 불필요), 막히면 allorigins 를 한 번 더 시도한다.
    둘 다 실패하면 수치를 비워 두고 '데이터 없음'으로 표시한다. */
 function fngPromise(){ return firstJsonAny([
   {u:FNG_URL,t:8000},
